@@ -32,11 +32,13 @@ export function showMoreReviews(arrayDataReviews) {
     if (isExpanded) {
       collapseReviews(initialReviewsCount);
       btnShowReviews.textContent = 'View More';
+      btnShowReviews.classList.remove('view-more_active');
       isExpanded = false;
     } else {
       const isComplete = loadReviews();
       if (isComplete) {
         btnShowReviews.textContent = 'Collapse Reviews';
+        btnShowReviews.classList.add('view-more_active');
         isExpanded = true;
       }
     }

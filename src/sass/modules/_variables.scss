@@ -9,6 +9,7 @@ $transition-fill: fill ease 0.5s;
 $transition-border-color: border-color ease 0.5s;
 $transition-opacity: opacity ease 0.5s;
 $transition-transform: transform ease 0.5s;
+$transition-stop-color: stop-color ease 0.5s;
 
 //---var switch-theme----
 //------Themes----------
@@ -48,6 +49,8 @@ $transition-transform: transform ease 0.5s;
 
   //---Rating-----
   --rating-bg: #fafafa;
+  --star-stroke: #ffb547;
+  --star-fill: #ffb547;
 
   //---Review-----
   --review-bg: #fafafa;
@@ -232,6 +235,8 @@ $transition-transform: transform ease 0.5s;
 
   //---Rating-----
   --rating-bg: #181818;
+  --star-stroke: #ffb547;
+  --star-fill: #ffb547;
 
   //---Review-----
   --review-bg: #262525;
@@ -421,6 +426,8 @@ $leave-commet-bg: var(--leave-commet-bg);
 
 //---Rating-----
 $rating-bg: var(--rating-bg);
+$star-stroke: var(--star-stroke);
+$star-fill: var(--star-fill);
 
 //---Review-----
 $review-bg: var(--review-bg);
