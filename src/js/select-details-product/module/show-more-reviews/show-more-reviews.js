@@ -23,17 +23,18 @@ export function showMoreReviews(arrayDataReviews) {
     return;
   }
 
-  const initialReviewsCount = containerReviews.children.length;
   const { loadReviews, collapseReviews } = mainShowReviews(remainingReviews, containerReviews);
 
   let isExpanded = false;
 
   btnShowReviews.addEventListener('click', () => {
     if (isExpanded) {
-      collapseReviews(initialReviewsCount);
+      collapseReviews(INITIAL_COUNT);
       btnShowReviews.textContent = 'View More';
       btnShowReviews.classList.remove('view-more_active');
       isExpanded = false;
+
+      containerReviews.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } else {
       const isComplete = loadReviews();
       if (isComplete) {

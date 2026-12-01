@@ -7,85 +7,46 @@ export function viewMoreInfo() {
   const btnViewMoreInfo = document.querySelector('#view-more-info');
   const containerViewMoreInfo = document.querySelector('#container-view-more-info');
 
-  if (btnMoreInfo) {
+  const toggleContainer = container => {
+    const isActive = container.classList.toggle('container-more-info_active');
+    container.style.maxHeight = isActive ? `${container.scrollHeight}px` : null;
+
+    if (!isActive) {
+      container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    return isActive;
+  };
+
+  if (btnMoreInfo && containerMoreInfo && btnCollapseInfo) {
+    btnCollapseInfo.disabled = true;
+
     btnMoreInfo.addEventListener('click', event => {
       event.preventDefault();
-      stepsMoreInfo();
-    });
-
-    btnMoreInfo.addEventListener('keydown', event => {
-      if (event.code === 'Enter') {
-        event.preventDefault();
-        stepsMoreInfo();
-      }
-    });
-
-    function stepsMoreInfo() {
-      openMoreInfo(containerMoreInfo);
+      toggleContainer(containerMoreInfo);
       btnMoreInfo.classList.add('info__description-btn_hidden');
       btnCollapseInfo.disabled = false;
-      btnMoreInfo.blur();
-    }
-  }
+    });
 
-  if (btnCollapseInfo) {
-    btnCollapseInfo.disabled = true;
     btnCollapseInfo.addEventListener('click', event => {
       event.preventDefault();
-      collapseInfo();
-    });
-
-    btnCollapseInfo.addEventListener('keydown', event => {
-      if (event.code === 'Enter') {
-        event.preventDefault();
-        collapseInfo();
-      }
-    });
-
-    function collapseInfo() {
       if (containerMoreInfo.classList.contains('container-more-info_active')) {
-        containerMoreInfo.classList.remove('container-more-info_active');
-        containerMoreInfo.style.maxHeight = null;
+        toggleContainer(containerMoreInfo);
         btnMoreInfo.classList.remove('info__description-btn_hidden');
       }
       btnCollapseInfo.blur();
       btnCollapseInfo.disabled = true;
-    }
+    });
   }
 
-  if (btnViewMoreInfo) {
+  if (btnViewMoreInfo && containerViewMoreInfo) {
     btnViewMoreInfo.addEventListener('click', event => {
       event.preventDefault();
-      stepsViewMoreInfo();
-    });
+      const isExpanded = toggleContainer(containerViewMoreInfo);
 
-    btnViewMoreInfo.addEventListener('keydown', event => {
-      if (event.code === 'Enter') {
-        event.preventDefault();
-        stepsViewMoreInfo();
-      }
-    });
-
-    function stepsViewMoreInfo() {
-      openMoreInfo(containerViewMoreInfo);
-      if (btnViewMoreInfo.classList.contains('view-more_active')) {
-        btnViewMoreInfo.classList.remove('view-more_active');
-        btnViewMoreInfo.textContent = 'View More';
-      } else {
-        btnViewMoreInfo.classList.add('view-more_active');
-        btnViewMoreInfo.textContent = 'Collapse';
-      }
+      btnViewMoreInfo.classList.toggle('view-more_active', isExpanded);
+      btnViewMoreInfo.textContent = isExpanded ? 'Collapse' : 'View More';
       btnViewMoreInfo.blur();
-    }
-  }
-
-  function openMoreInfo(container) {
-    if (container.classList.contains('container-more-info_active')) {
-      container.classList.remove('container-more-info_active');
-      container.style.maxHeight = null;
-    } else {
-      container.classList.add('container-more-info_active');
-      container.style.maxHeight = container.scrollHeight + 'px';
-    }
+    });
   }
 }
