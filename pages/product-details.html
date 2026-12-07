@@ -103,7 +103,7 @@
                         </label>
                         <input
                           id="form-colors-black"
-                          name="form-colors"
+                          name="input-form-colors"
                           class="info__form-colors-input"
                           type="radio"
                           value="black" />
@@ -114,7 +114,7 @@
                         </label>
                         <input
                           id="form-colors-purple"
-                          name="form-colors"
+                          name="input-form-colors"
                           class="info__form-colors-input"
                           type="radio"
                           value="purple" />
@@ -125,7 +125,7 @@
                         </label>
                         <input
                           id="form-colors-red"
-                          name="form-colors"
+                          name="input-form-colors"
                           class="info__form-colors-input"
                           type="radio"
                           value="red" />
@@ -136,7 +136,7 @@
                         </label>
                         <input
                           id="form-colors-yellow"
-                          name="form-colors"
+                          name="input-form-colors"
                           class="info__form-colors-input"
                           type="radio"
                           value="yellow" />
@@ -147,7 +147,7 @@
                         </label>
                         <input
                           id="form-colors-grey"
-                          name="form-colors"
+                          name="input-form-colors"
                           class="info__form-colors-input"
                           type="radio"
                           value="grey" />
@@ -160,37 +160,37 @@
                     class="info__form-memory"
                     aria-label="select memory">
                     <div class="info__form-inner">
-                      <label for="info-form-memory-128" class="info__form-memory-label"> 128GB </label>
+                      <label for="input-form-memory-128" class="info__form-memory-label"> 128GB </label>
                       <input
-                        id="info-form-memory-128"
-                        name="info-form-memory"
+                        id="input-form-memory-128"
+                        name="input-form-memory"
                         class="info__form-memory-input"
                         type="radio"
                         value="128" />
                     </div>
                     <div class="info__form-inner">
-                      <label for="info-form-memory-256" class="info__form-memory-label"> 256GB </label>
+                      <label for="input-form-memory-256" class="info__form-memory-label"> 256GB </label>
                       <input
-                        id="info-form-memory-256"
-                        name="info-form-memory"
+                        id="input-form-memory-256"
+                        name="input-form-memory"
                         class="info__form-memory-input"
                         type="radio"
                         value="256" />
                     </div>
                     <div class="info__form-inner">
-                      <label for="info-form-memory-512" class="info__form-memory-label"> 512GB </label>
+                      <label for="input-form-memory-512" class="info__form-memory-label"> 512GB </label>
                       <input
-                        id="info-form-memory-512"
-                        name="info-form-memory"
+                        id="input-form-memory-512"
+                        name="input-form-memory"
                         class="info__form-memory-input"
                         type="radio"
                         value="512" />
                     </div>
                     <div class="info__form-inner">
-                      <label for="info-form-memory-1tb" class="info__form-memory-label"> 1TB </label>
+                      <label for="input-form-memory-1tb" class="info__form-memory-label"> 1TB </label>
                       <input
-                        id="info-form-memory-1tb"
-                        name="info-form-memory"
+                        id="input-form-memory-1tb"
+                        name="input-form-memory"
                         class="info__form-memory-input"
                         type="radio"
                         value="1TB" />
@@ -272,8 +272,26 @@
                     <button id="collapse-info" type="button" class="info__description-btn">Collapse</button>
                   </div>
                   <div class="info__buttons">
-                    <button type="button" class="info__buttons-btn">Add to Wishlist</button>
-                    <button type="button" class="info__buttons-btn info__buttons-btn_bg">Add to Card</button>
+                    <button
+                      type="button"
+                      id="add-to-wishlist"
+                      class="info__buttons-btn js-add-to-wishlist"
+                      data-id="iphone-14-pro-max"
+                      data-title="Apple iPhone 14 Pro Max"
+                      data-price="1399"
+                      data-image="/images/product-details/apple141m.webp">
+                      Add to Wishlist
+                    </button>
+                    <button
+                      type="button"
+                      id="add-to-cart"
+                      class="info__buttons-btn info__buttons-btn_bg"
+                      data-id="iphone-14-pro-max"
+                      data-title="Apple iPhone 14 Pro Max"
+                      data-price="1399"
+                      data-image="/images/product-details/apple141m.webp">
+                      Add to Cart
+                    </button>
                   </div>
                 </div>
               </div>

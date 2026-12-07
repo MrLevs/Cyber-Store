@@ -373,6 +373,13 @@
       color: var.$info-buttons-btn-color;
       background-color: var.$info-buttons-btn-bg;
     }
+
+    &_added {
+      background-color: var.$info-buttons-btn-added;
+      &:hover {
+        background-color: var.$info-buttons-btn-added;
+      }
+    }
   }
 
   &__info {
