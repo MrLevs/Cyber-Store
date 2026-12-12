@@ -44,7 +44,6 @@ export function createReview(objReview, container) {
       img.className = 'review__image';
       img.src = imgUrl;
       img.alt = `review photo ${i + 1}`;
-      img.loading = 'lazy';
       divImages.append(img);
     }
   }

@@ -102,6 +102,10 @@
     font-size: 1rem;
     color: var.$global-color;
     transition: var.$transition-color;
+
+    &_error {
+      color: var.$color-error;
+    }
   }
 
   &__form-colors {
@@ -115,13 +119,13 @@
 
     &:has(.info__form-colors-input:checked) {
       .info__form-colors-label {
-        border-color: blue;
+        border-color: var.$info-form-colors-label-checked;
       }
     }
 
     &:has(.info__form-colors-input:focus-visible) {
       .info__form-colors-label {
-        outline: 0.125rem solid blue;
+        outline: 0.125rem solid var.$info-form-colors-label-checked;
       }
     }
   }
@@ -425,6 +429,10 @@
     color: var.$global-color;
     transition: var.$transition-color;
   }
+
+  &_form-error {
+    animation: alertSelectItem 0.5s ease-in-out infinite alternate;
+  }
 }
 
 //---Details----------------------
@@ -647,14 +655,12 @@
   }
 }
 
-//----Review OUT------
-@keyframes fadeOutReview {
+//----Error Form color-------
+@keyframes alertSelectItem {
   from {
-    opacity: 1;
-    transform: translateY(0);
+    border-color: var.$info-bg;
   }
   to {
-    opacity: 0;
-    transform: translateY(-10px);
+    border-color: var.$color-error;
   }
 }

@@ -17,6 +17,7 @@ $transition-stop-color: stop-color ease 0.5s;
   //---Global vars-------
   --global-color: #000;
   --global-color-revers: #fff;
+  --color-error: red;
 
   //---Body----
   --body-bg: #dfdfdf;
@@ -168,6 +169,7 @@ $transition-stop-color: stop-color ease 0.5s;
   //---Page Product-Details----
   //---Info---
   --info-bg: #fff;
+  --info-form-colors-label-checked: blue;
   --info-form-memory-label-border-color: #000;
   --info-detail-bg: #f4f4f4;
   --info-detail-text-color: #4e4e4e;
@@ -204,6 +206,7 @@ $transition-stop-color: stop-color ease 0.5s;
   //---Global vars-------
   --global-color: #fff;
   --global-color-revers: #000;
+  --color-error: red;
 
   //---Body----
   --body-bg: #1a1a1a;
@@ -354,6 +357,7 @@ $transition-stop-color: stop-color ease 0.5s;
 
   //---Page Product-Details----
   --info-bg: #1f2020;
+  --info-form-colors-label-checked: blue;
   --info-form-memory-label-border-color: #fff;
   --info-detail-bg: #5e5e5e;
   --info-detail-text-color: #d9d9d9;
@@ -396,6 +400,7 @@ $transition-stop-color: stop-color ease 0.5s;
 //---Global vars-------
 $global-color: var(--global-color);
 $global-color-revers: var(--global-color-revers);
+$color-error: var(--color-error);
 
 //---Body----
 $body-bg: var(--body-bg);
@@ -552,6 +557,7 @@ $content-select-bg: var(--content-select-bg);
 //---Page Product-Details----
 //---Info---
 $info-bg: var(--info-bg);
+$info-form-colors-label-checked: var(--info-form-colors-label-checked);
 $info-form-memory-label-border-color: var(--info-form-memory-label-border-color);
 $info-detail-bg: var(--info-detail-bg);
 $info-detail-text-color: var(--info-detail-text-color);

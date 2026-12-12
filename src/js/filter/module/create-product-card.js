@@ -38,6 +38,8 @@ export function createProductCard(elem, array, arrayLike) {
 
     innerProductCard.className = 'product-card__inner';
     imgProductCard.className = 'product-card__img';
+    imgProductCard.width = '160';
+    imgProductCard.height = '160';
     imgProductCard.setAttribute('src', item.img);
     imgProductCard.setAttribute('alt', productCardInfo);
     imgProductCard.setAttribute('loading', 'lazy');
