@@ -10,4 +10,4 @@ export function initWishlistActions() {
       btn.classList.add('info__buttons-btn_added');
     }
   });
-} // доделать cart.js выбор цвета и памяти, реализовать панель корзины и Wishlist
+}

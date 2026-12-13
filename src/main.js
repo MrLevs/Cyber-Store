@@ -10,6 +10,7 @@ import { slider } from './js/slider/slider.js'; // Slider
 import { toggleProducts } from './js/toggle-products.js'; // Toggle Products
 import { initProductPage } from './js/select-details-product/init-product-page.js'; // Init Product Page
 import { payment } from './js/payment/payment.js'; // Payment
+import { cart } from './js/cart-wishlist/cart/cart.js'; // Cart
 
 // Init Catalog
 initCatalog();
@@ -31,3 +32,6 @@ initProductPage();
 
 // Payment
 payment();
+
+// Cart
+cart();

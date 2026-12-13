@@ -71,6 +71,7 @@ a {
 
   &__link {
     display: block;
+    position: relative;
     font-size: 1rem;
     font-weight: 500;
     color: var.$global-color;
@@ -126,6 +127,31 @@ a {
     font-weight: 500;
     color: var.$global-color;
     transition: var.$transition-color;
+  }
+}
+
+//---Cart-Badge--------
+.cart-badge {
+  padding: 0 0.25rem;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(25%, -25%);
+  background-color: var.$color-error;
+  border: 0.125rem solid var.$global-color;
+  border-radius: 0.5rem;
+  color: var.$global-color;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: var.$transition-bg, var.$transition-border-color, var.$transition-color;
+
+  &[data-cart-count='0'] {
+    display: none;
   }
 }
 
@@ -1415,29 +1441,29 @@ main {
 }
 
 //---Shop-carts-----
-.shop-carts {
+.shop-cart {
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
   gap: 2.5rem;
+}
 
-  &__cart {
-    width: 100%;
-    padding: 1rem 0;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 0 1rem;
-    border-bottom: 0.0625rem solid var.$shop-carts-border-color;
-    transition: var.$transition-border-color;
+//---Product Card mini----------
+.product-card-mini {
+  width: 100%;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0 1rem;
+  border-bottom: 0.0625rem solid var.$shop-carts-border-color;
+  transition: var.$transition-border-color;
 
-    &:last-child {
-      border-bottom: 0;
-    }
+  &:last-child {
+    border-bottom: 0;
   }
-
   &__img {
     max-width: 5.625rem;
   }
@@ -1563,7 +1589,7 @@ main {
 
   &__input {
     appearance: none;
-    padding: 0.5rem 1rem;
+    padding: 0.125rem;
     width: 2.5rem;
     height: 2rem;
     border: 0.0625rem solid var.$count-color;

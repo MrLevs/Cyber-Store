@@ -2,6 +2,7 @@
 
 export function createProductCard(elem, array, arrayLike) {
   elem.innerHTML = '';
+  const fragment = document.createDocumentFragment();
   array.forEach(item => {
     const productCard = document.createElement('article');
     const btnProductCard = document.createElement('button');
@@ -57,16 +58,13 @@ export function createProductCard(elem, array, arrayLike) {
     btnShopProductCard.setAttribute('aria-label', `Buy Now ${productCardInfo})`);
 
     titleProductCard.append(linkProductCard);
-    innerProductCard.append(imgProductCard);
-    innerProductCard.append(titleProductCard);
-    innerProductCard.append(priceProductCard);
-    innerProductCard.append(btnShopProductCard);
+    innerProductCard.append(imgProductCard, titleProductCard, priceProductCard, btnShopProductCard);
 
     svgProductCard.append(useProductCard);
     btnProductCard.append(svgProductCard);
 
-    productCard.append(btnProductCard);
-    productCard.append(innerProductCard);
-    elem.append(productCard);
+    productCard.append(btnProductCard, innerProductCard);
+    fragment.append(productCard);
   });
+  elem.append(fragment);
 }

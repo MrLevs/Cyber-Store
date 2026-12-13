@@ -6,7 +6,7 @@ import { searchFiltersItem } from './module/search-filter/search-filters-item'; 
 import { selectItemFilters } from './module/select-item-filters'; // Select Item Filters
 import { selectPriceMin, selectPriceMax, handlePriceMin, handlePriceMax } from './module/filter-price'; // Filter Price
 import { filterResult } from './module/filter-result/filter-result'; // Filter Result
-import { createProductCard } from './module/create-product-card'; // Create Product Card
+import { createProductCard } from '../create-product-card/create-product-card'; // Create Product Card
 import { sortProductCard } from './module/sort-product-card'; // Sort Product Card
 import { countSelectedProducts, createCountsFilters } from './module/create-counts-filters'; // Count Selected Products, Counts Filters
 import { createRelatedProducts } from './module/create-related-products'; // Create Related Products
@@ -37,7 +37,7 @@ export function filter(data) {
   let filtersValue = [];
   let itemsBatteryAll = [];
   let itemsDiagonalAll = [];
-  let like = JSON.parse(window.localStorage.getItem('like')); // Local Storage----Replacement DB
+  let like = JSON.parse(localStorage.getItem('like')) || []; // Local Storage----Replacement DB
 
   if (like === null) {
     like = [];
@@ -118,13 +118,12 @@ export function filter(data) {
   }
   //--------------------------
   //----Product Card Button Like-------------
-  let btnLike = document.querySelectorAll('.product-card__btn');
-  if (btnLike.length > 0) {
-    btnLike.forEach(item => {
-      item.addEventListener('click', pressLike);
-      item.addEventListener('keydown', pressLikeEnter);
-    });
-  }
+  document.addEventListener('click', event => {
+    const btnLike = event.target.closest('.product-card__btn');
+    if (btnLike) {
+      pressLike(btnLike);
+    }
+  });
   //------------------------------------------------------------
   //-------Create Count Products------------
   if (selectedProducts) {
@@ -176,7 +175,7 @@ export function filter(data) {
   //------------------------
   //----Select element-------
   if (menuFilters) {
-    menuFilters.addEventListener('input', event => {
+    menuFilters.addEventListener('change', event => {
       if (event.target.closest('.filters__input')) {
         selectAndCreate(event);
       }
@@ -210,14 +209,6 @@ export function filter(data) {
       itemsBatteryAll,
       itemsDiagonalAll,
     );
-
-    btnLike = document.querySelectorAll('.product-card__btn');
-    if (btnLike.length > 0) {
-      btnLike.forEach(item => {
-        item.addEventListener('click', pressLike);
-        item.addEventListener('keydown', pressLikeEnter);
-      });
-    }
   }
 
   //---------------------------
@@ -428,28 +419,21 @@ export function filter(data) {
   }
   //---------------------------------------------------------------------
   //-----Like--Local Storage---Replacement DB--------------------------
-  function pressLike(event) {
-    let targetValue = event.currentTarget.value;
+  function pressLike(btn) {
+    let targetValue = btn.value;
     let storage = window.localStorage;
-    if (event.currentTarget.classList.contains('product-card__btn_active')) {
-      event.currentTarget.classList.remove('product-card__btn_active');
+    if (btn.classList.contains('product-card__btn_active')) {
+      btn.classList.remove('product-card__btn_active');
       let filter = like.filter(item => item['serial-number'] !== targetValue);
       like.length = 0;
       like.push(...filter);
     } else {
-      event.currentTarget.classList.add('product-card__btn_active');
+      btn.classList.add('product-card__btn_active');
       let filter = filterResult(data, filtersValue).filter(item => item['serial-number'] === targetValue);
       like.push(...filter);
     }
     storage.setItem('like', JSON.stringify(like));
     like = JSON.parse(storage.getItem('like'));
-  }
-
-  function pressLikeEnter(event) {
-    if (event.code === 'Enter') {
-      event.preventDefault();
-      pressLike(event);
-    }
   }
   //---------------------------------------------------------------------------
   //---The END Products.html----------------------------------------------------

@@ -1,6 +1,6 @@
 'use strict';
 
-import { createProductCard } from './create-product-card'; // Create Product Card
+import { createProductCard } from '../../create-product-card/create-product-card'; // Create Product Card
 
 export function sortProductCard(data, like) {
   const newBlock = document.querySelector('#new-products');
