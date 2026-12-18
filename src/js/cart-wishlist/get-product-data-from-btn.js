@@ -6,5 +6,6 @@ export function getProductDataFromBtn(button) {
     title: button.dataset.title,
     price: Number(button.dataset.price),
     image: button.dataset.image,
+    url: window.location.href,
   };
 }

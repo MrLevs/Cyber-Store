@@ -64,8 +64,21 @@ a {
     align-items: center;
     gap: 0 2rem;
     list-style: none;
+
     &_icon {
       gap: 0 0.8rem;
+    }
+  }
+
+  &__menu-item {
+    &_cart {
+      position: relative;
+
+      &:has(#cart-badge:not([data-cart-count='0']):not([data-cart-count=''])):hover .cart-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
     }
   }
 
@@ -75,7 +88,7 @@ a {
     font-size: 1rem;
     font-weight: 500;
     color: var.$global-color;
-    opacity: 0.6;
+    opacity: 0.7;
     transition: var.$transition-opacity, var.$transition-color;
     &:hover {
       opacity: 1;
@@ -88,6 +101,12 @@ a {
       opacity: 1;
       & .header__like {
         fill: red;
+      }
+    }
+
+    &_cart {
+      &:has(+ .cart-dropdown:hover) {
+        opacity: 1;
       }
     }
 
@@ -153,6 +172,61 @@ a {
   &[data-cart-count='0'] {
     display: none;
   }
+}
+
+//---Cart Dropdown--------
+.cart-dropdown {
+  container-type: inline-size;
+  container-name: cart-dropdown;
+  //container in _media-global.scss
+
+  padding: 1rem;
+  width: 25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+
+  background-color: var.$header-bg;
+  border: 0.0625rem solid var.$global-color;
+  border-radius: 0.5rem;
+  z-index: 1000;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.5rem);
+  transition:
+    var.$transition-bg,
+    var.$transition-border-color,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -0.5rem;
+    left: 0;
+    width: 100%;
+    height: 0.5rem;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var.$global-color;
+    transition: var.$transition-color;
+  } //-доделать стили!
 }
 
 //------Mobile Menu------
@@ -1440,7 +1514,7 @@ main {
   }
 }
 
-//---Shop-carts-----
+//---Shop-cart-----
 .shop-cart {
   width: 100%;
   display: flex;
