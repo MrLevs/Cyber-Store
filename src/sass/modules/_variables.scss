@@ -45,6 +45,9 @@ $transition-stop-color: stop-color ease 0.5s;
   //---Breadcrumbs-------
   --breadcrumbs-bg: #fff;
 
+  //---Cart-Dropdown-----
+  --cart-dropdown-hover-bg: #f39d1e;
+
   //---Leave-commet-bg----
   --leave-commet-bg: #ffb547;
 
@@ -233,6 +236,9 @@ $transition-stop-color: stop-color ease 0.5s;
 
   //---Breadcrumbs-------
   --breadcrumbs-bg: #141a2e;
+
+  //---Cart-Dropdown-----
+  --cart-dropdown-hover-bg: #f39d1e;
 
   //---Leave-commet-bg----
   --leave-commet-bg: #955e0d;
@@ -427,6 +433,9 @@ $btn-menu-bg: var(--btn-menu-bg);
 
 //---Breadcrumbs-------
 $breadcrumbs-bg: var(--breadcrumbs-bg);
+
+//---Cart-Dropdown-----
+$cart-dropdown-hover-bg: var(--cart-dropdown-hover-bg);
 
 //---Leave-commet-bg----
 $leave-commet-bg: var(--leave-commet-bg);

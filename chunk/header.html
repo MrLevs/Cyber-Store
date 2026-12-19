@@ -78,11 +78,21 @@
                 </a>
               </li>
               <li class="header__menu-item header__menu-item_cart">
-                <a href="/pages/shop.html" class="header__link header__link_cart" aria-label="shop" title="Shop">
-                  <svg width="27" height="24" viewBox="0 0 27 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <a
+                  href="/pages/shop.html"
+                  class="header__link header__link_cart"
+                  aria-label="Shopping cart, 0 items"
+                  title="Shop">
+                  <svg
+                    width="27"
+                    height="24"
+                    viewBox="0 0 27 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
                     <use href="/images/sprite-icon.svg#shop" />
                   </svg>
-                  <span id="cart-badge" class="cart-badge" data-cart-count="0"></span>
+                  <span id="cart-badge" class="cart-badge" data-cart-count="0" aria-hidden="true"></span>
                 </a>
                 <div class="cart-dropdown" id="cart-dropdown">
                   <div class="cart-dropdown__header">
@@ -96,9 +106,14 @@
                   <div id="cart-dropdown-main" class="cart-dropdown__main"></div>
                   <div class="cart-dropdown__footer">
                     <div class="cart-dropdown__sammary">
-                      <span class="cart-dropdown__text">Total</span>
+                      <span class="cart-dropdown__text">Total:</span>
                       <span id="cart-dropdown-span-price" class="cart-dropdown__price"></span>
                     </div>
+                    <a href="/pages/shop.html" class="cart-dropdown__link" aria-label="shop" title="Shop">
+                      <svg width="27" height="24" viewBox="0 0 27 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <use href="/images/sprite-icon.svg#shop" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </li>
@@ -149,11 +164,21 @@
                 </a>
               </li>
               <li class="header__item-mobile">
-                <a href="/pages/shop.html" class="header__link header__link_mobile" aria-label="shop">
-                  <svg width="47" height="44" viewBox="0 0 27 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <a
+                  href="/pages/shop.html"
+                  class="header__link header__link_mobile"
+                  aria-label="Shopping cart, 0 items"
+                  title="Shop">
+                  <svg
+                    width="47"
+                    height="44"
+                    viewBox="0 0 27 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
                     <use href="/images/sprite-icon.svg#shop" />
                   </svg>
-                  <span id="cart-badge-mobile" class="cart-badge" data-cart-count="0"></span>
+                  <span id="cart-badge-mobile" class="cart-badge" data-cart-count="0" aria-hidden="true"></span>
                 </a>
               </li>
               <li class="header__item-mobile">

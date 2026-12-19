@@ -3,6 +3,7 @@
 import { getProductDataFromBtn } from '../../get-product-data-from-btn'; // Get product Data from button
 import { cartBadge } from './cart-badge'; // Cart Badge
 import { addToCart } from './add-to-cart'; // Add to Cart
+import { renderCartDropdown } from './render-cart-dropdown'; // Render Cart Dropdown
 import { showAddedFeedback } from './show-added-feedback'; // Show Added Feedback
 
 const activeCleanups = new WeakMap();
@@ -22,19 +23,24 @@ export function getProductAndAddCart(event) {
       if (!selectedColor) {
         const spanSelectColor = document.querySelector('#span-select-color');
         highlightError(inputsColor, spanSelectColor);
+        inputsColor[0].focus();
       }
       if (!selectedMemory) {
         highlightError(inputsMemory);
+        if (selectedColor) inputsMemory[0].focus();
       }
       return;
     }
 
     productData.color = selectedColor.value;
     productData.memory = selectedMemory.value;
+    productData.title = `${productData.title} ${productData.color} ${productData.memory}`;
     productData.id = `${productData.id}-${productData.color}-${productData.memory}`;
   }
 
-  cartBadge(addToCart(productData));
+  let cart = addToCart(productData);
+  cartBadge(cart);
+  renderCartDropdown(cart);
   showAddedFeedback(button);
 }
 
@@ -43,11 +49,15 @@ function highlightError(inputs, extraElement = null) {
 
   activeCleanups.get(key)?.();
 
-  inputs.forEach(input => input.labels?.[0]?.classList.add('info_form-error'));
+  inputs.forEach(input => {
+    input.setAttribute('aria-invalid', 'true');
+    input.labels?.[0]?.classList.add('info_form-error');
+  });
   extraElement?.classList.add('info__colors-text_error');
 
   const cleanup = () => {
     inputs.forEach(input => {
+      input.removeAttribute('aria-invalid');
       input.labels?.[0]?.classList.remove('info_form-error');
       input.removeEventListener('change', cleanup);
     });

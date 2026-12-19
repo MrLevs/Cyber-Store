@@ -1,12 +1,12 @@
 'use strict';
 
 import { cartBadge } from './module/cart-badge'; // Cart Badge
-import { createProductCardMini } from '../../create-product-card/create-product-card-mini';
+import { renderCartDropdown } from './module/render-cart-dropdown'; // Render Cart Dropdown
 
 export function cart() {
   // Cart Badge
   cartBadge();
-  let product = JSON.parse(localStorage.getItem('cart'));
-  let elem = document.querySelector('#cart-dropdown-main');
-  createProductCardMini(elem, product);
-} // проверить createProductCardMini, ховер на корзину чтобы увидить покупки!
+
+  // Render Cart Dropdown
+  renderCartDropdown();
+} // cartdropdown реализовать кнопки

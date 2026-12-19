@@ -19,24 +19,27 @@ export function createProductCardMini(elem, arrayProductAddCart) {
 
     productCardMini.className = 'product-card-mini';
     imgProductCardMini.className = 'product-card-mini__img';
+    imgProductCardMini.width = 90;
+    imgProductCardMini.height = 115;
+    imgProductCardMini.loading = 'lazy';
     imgProductCardMini.src = item.image;
     imgProductCardMini.alt = item.title;
 
     innerProductCardMini.className = 'product-card-mini__info';
     counter.className = 'counter';
     priceProductCardMini.className = 'product-card-mini__price';
-    priceProductCardMini.textContent = `$${(item.price * (item.quantity || 1)).toFixed(2)}`;
+    priceProductCardMini.textContent = `$${Number((item.price * (item.quantity || 1)).toFixed(2))}`;
 
     btnDeleteProductCardMini.type = 'button';
     btnDeleteProductCardMini.className = 'product-card-mini__btn btn-delete';
     btnDeleteProductCardMini.dataset.id = item.id;
-    btnDeleteProductCardMini.ariaLabel = 'Delete';
+    btnDeleteProductCardMini.ariaLabel = `Remove ${item.id} from cart`;
 
     linkProductCardMini.className = 'product-card-mini__link';
     linkProductCardMini.href = item.url || '#';
     linkProductCardMini.textContent = item.title;
     idProductCardMini.className = 'product-card-mini__id';
-    idProductCardMini.textContent = item.id;
+    idProductCardMini.textContent = `#${item.id}`;
 
     btnCounterMinus.type = 'button';
     btnCounterMinus.className = 'counter__btn counter__btn_minus';
@@ -45,6 +48,8 @@ export function createProductCardMini(elem, arrayProductAddCart) {
 
     inputCounter.className = 'counter__input';
     inputCounter.type = 'text';
+    inputCounter.inputMode = 'numeric';
+    inputCounter.pattern = '[0-9]*';
     inputCounter.name = 'count';
     inputCounter.value = item.quantity;
     inputCounter.dataset.id = item.id;

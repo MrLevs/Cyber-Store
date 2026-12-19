@@ -1,8 +1,9 @@
 'use strict';
 
-export function createProductCard(elem, array, arrayLike) {
+export function createProductCard(elem, array, arrayLike = []) {
   elem.innerHTML = '';
   const fragment = document.createDocumentFragment();
+  const likedSerials = new Set((arrayLike || []).map(item => item['serial-number']));
   array.forEach(item => {
     const productCard = document.createElement('article');
     const btnProductCard = document.createElement('button');
@@ -15,19 +16,20 @@ export function createProductCard(elem, array, arrayLike) {
     const priceProductCard = document.createElement('p');
     const btnShopProductCard = document.createElement('button');
 
-    let productCardInfo = `${item.brand} ${item.name} ${item.memory}GB ${item.color} (${item.serial})`;
+    const serialNumber = item['serial-number'];
+    const productCardInfo = `${item.brand} ${item.name} ${item.memory}GB ${item.color} (${item.serial})`;
+    const isLiked = likedSerials.has(serialNumber);
 
     productCard.className = 'product-card';
+    btnProductCard.type = 'button';
     btnProductCard.className = 'product-card__btn';
-    btnProductCard.setAttribute('aria-label', 'like');
-    btnProductCard.setAttribute('name', 'serial-number');
-    btnProductCard.setAttribute('value', item['serial-number']);
+    btnProductCard.setAttribute('aria-label', `Add ${productCardInfo} to favorites`);
+    btnProductCard.setAttribute('aria-pressed', String(isLiked));
+    btnProductCard.setAttribute('name', 'btn-like');
+    btnProductCard.setAttribute('data-serial-number', serialNumber);
 
-    if (arrayLike) {
-      let itemLike = arrayLike.find(elem => elem['serial-number'] === item['serial-number']);
-      if (itemLike) {
-        btnProductCard.classList.add('product-card__btn_active');
-      }
+    if (isLiked) {
+      btnProductCard.classList.add('product-card__btn_active');
     }
 
     svgProductCard.setAttribute('class', 'product-card__svg');
@@ -35,6 +37,8 @@ export function createProductCard(elem, array, arrayLike) {
     svgProductCard.setAttribute('height', '27');
     svgProductCard.setAttribute('viewBox', '2 0 34 27');
     svgProductCard.setAttribute('fill', 'none');
+    svgProductCard.setAttribute('aria-hidden', 'true');
+    svgProductCard.setAttribute('focusable', 'false');
     useProductCard.setAttribute('href', '/images/sprite-icon.svg#like');
 
     innerProductCard.className = 'product-card__inner';
@@ -42,20 +46,22 @@ export function createProductCard(elem, array, arrayLike) {
     imgProductCard.width = '160';
     imgProductCard.height = '160';
     imgProductCard.setAttribute('src', item.img);
-    imgProductCard.setAttribute('alt', productCardInfo);
+    imgProductCard.setAttribute('alt', item.brand);
     imgProductCard.setAttribute('loading', 'lazy');
 
     titleProductCard.className = 'product-card__title';
     linkProductCard.className = 'product-card__link';
     linkProductCard.textContent = productCardInfo;
+    linkProductCard.href = '#';
 
     priceProductCard.className = 'product-card__price';
-    priceProductCard.textContent = `$${item.price}`;
+    priceProductCard.textContent = `$${Number(Number(item.price).toFixed(2))}`;
 
+    btnShopProductCard.type = 'button';
     btnShopProductCard.className = 'product-card__btn-shop';
     btnShopProductCard.textContent = 'Buy Now';
-    btnShopProductCard.setAttribute('herf', '#');
-    btnShopProductCard.setAttribute('aria-label', `Buy Now ${productCardInfo})`);
+    btnShopProductCard.setAttribute('data-serial-number', serialNumber);
+    btnShopProductCard.setAttribute('aria-label', `Buy Now ${productCardInfo}`);
 
     titleProductCard.append(linkProductCard);
     innerProductCard.append(imgProductCard, titleProductCard, priceProductCard, btnShopProductCard);

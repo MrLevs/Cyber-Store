@@ -1,5 +1,9 @@
 @use 'variables' as var;
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   width: 100%;
   display: grid;
@@ -182,10 +186,12 @@ a {
 
   padding: 1rem;
   width: 25rem;
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 0.5rem 0;
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
@@ -226,7 +232,93 @@ a {
     font-weight: 700;
     color: var.$global-color;
     transition: var.$transition-color;
-  } //-доделать стили!
+  }
+
+  &__btn-reset {
+    padding: 0.125rem 0.3125rem;
+    background-color: var.$leave-commet-bg;
+    border: 0.0625rem solid var.$global-color;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var.$global-color;
+    transition: var.$transition-bg, var.$transition-border-color, var.$transition-color;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var.$cart-dropdown-hover-bg;
+    }
+  }
+
+  &__main {
+    width: 100%;
+    max-height: 23.5625rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+    scrollbar-color: var.$global-color transparent;
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: var.$global-color;
+      transition: var.$transition-bg;
+    }
+  }
+
+  &__footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__sammary {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0 0.3125rem;
+    font-size: 1rem;
+    color: var.$global-color;
+    transition: var.$transition-color;
+  }
+
+  &__text {
+    font-weight: 500;
+  }
+
+  &__price {
+    font-weight: 700;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.3125rem;
+    position: relative;
+    border: 0.0625rem solid var.$global-color;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var.$global-color;
+    transition: var.$transition-opacity, var.$transition-color;
+
+    &:hover {
+      background-color: var.$cart-dropdown-hover-bg;
+    }
+
+    svg {
+      stroke: var.$header-link-stroke;
+      transition: var.$transition-stroke;
+    }
+  }
 }
 
 //------Mobile Menu------
@@ -747,6 +839,9 @@ main {
   }
 
   &__link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var.$global-color;
     cursor: pointer;
     transition: var.$transition-color;
     &:hover {
