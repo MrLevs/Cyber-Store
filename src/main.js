@@ -11,6 +11,7 @@ import { toggleProducts } from './js/toggle-products.js'; // Toggle Products
 import { initProductPage } from './js/select-details-product/init-product-page.js'; // Init Product Page
 import { payment } from './js/payment/payment.js'; // Payment
 import { cart } from './js/cart-wishlist/cart/cart.js'; // Cart
+import { initProductCardMiniControls } from './js/init-product-card-mini-controls/init-product-card-mini-controls.js'; // Init Product Card Mini Controls
 
 // Init Catalog
 initCatalog();
@@ -35,3 +36,6 @@ payment();
 
 // Cart
 cart();
+
+// Init Product Card Mini Controls
+initProductCardMiniControls();

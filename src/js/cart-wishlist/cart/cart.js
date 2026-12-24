@@ -1,12 +1,16 @@
 'use strict';
 
-import { cartBadge } from './module/cart-badge'; // Cart Badge
+import { updateCartBadge } from './module/update-cart-badge'; // Update Cart Badge
 import { renderCartDropdown } from './module/render-cart-dropdown'; // Render Cart Dropdown
+import { initResetCart } from './module/init-reset-cart'; // Init Reset Cart
 
 export function cart() {
-  // Cart Badge
-  cartBadge();
+  // Update Cart Badge
+  updateCartBadge();
 
   // Render Cart Dropdown
   renderCartDropdown();
-} // cartdropdown реализовать кнопки
+
+  // Init Reset Cart
+  initResetCart();
+}

@@ -2,7 +2,7 @@
 
 import { getCartItems } from './get-cart-items'; // Get Cart Items
 
-export function cartBadge(cartItems = null) {
+export function updateCartBadge(cartItems = null) {
   const cartBadges = document.querySelectorAll('.cart-badge');
   if (cartBadges.length === 0) return;
 

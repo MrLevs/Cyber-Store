@@ -1,7 +1,7 @@
 'use strict';
 
 import { getProductDataFromBtn } from '../../get-product-data-from-btn'; // Get product Data from button
-import { cartBadge } from './cart-badge'; // Cart Badge
+import { updateCartBadge } from './update-cart-badge'; //  Update Cart Badge
 import { addToCart } from './add-to-cart'; // Add to Cart
 import { renderCartDropdown } from './render-cart-dropdown'; // Render Cart Dropdown
 import { showAddedFeedback } from './show-added-feedback'; // Show Added Feedback
@@ -39,7 +39,7 @@ export function getProductAndAddCart(event) {
   }
 
   let cart = addToCart(productData);
-  cartBadge(cart);
+  updateCartBadge(cart);
   renderCartDropdown(cart);
   showAddedFeedback(button);
 }

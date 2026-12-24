@@ -173,7 +173,9 @@ a {
   font-weight: 700;
   transition: var.$transition-bg, var.$transition-border-color, var.$transition-color;
 
-  &[data-cart-count='0'] {
+  &[data-cart-count='0'],
+  &[data-cart-count=''],
+  &:not([data-cart-count]) {
     display: none;
   }
 }
@@ -245,8 +247,13 @@ a {
     transition: var.$transition-bg, var.$transition-border-color, var.$transition-color;
     cursor: pointer;
 
-    &:hover {
+    &:hover,
+    &:focus {
       background-color: var.$cart-dropdown-hover-bg;
+    }
+
+    &:active {
+      @extend %btn-active;
     }
   }
 
