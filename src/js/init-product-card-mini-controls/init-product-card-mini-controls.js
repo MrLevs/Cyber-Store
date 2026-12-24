@@ -5,7 +5,7 @@ import { deleteProductCardMini } from './module/delete-product-card-mini'; // De
 
 export function initProductCardMiniControls() {
   document.addEventListener('click', event => {
-    const btnDeleteProductCardMini = event.target.closest('.product-card-mini__btn');
+    const btnDeleteProductCardMini = event.target.closest('.product-card-mini__btn.btn-delete');
     if (btnDeleteProductCardMini) {
       deleteProductCardMini(btnDeleteProductCardMini);
       return;
@@ -31,6 +31,9 @@ export function initProductCardMiniControls() {
     const inputCountProductCardMini = event.target.closest('.counter__input');
     if (inputCountProductCardMini) {
       const productId = inputCountProductCardMini.dataset.id;
+
+      if (!productId) return;
+
       const parsed = Number.parseInt(inputCountProductCardMini.value, 10);
       const nextQuantity = Number.isNaN(parsed) || parsed < 0 ? 1 : parsed;
 
