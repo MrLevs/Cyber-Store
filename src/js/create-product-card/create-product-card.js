@@ -1,5 +1,7 @@
 'use strict';
 
+import { formatPrice } from '../format-price'; // Format Price
+
 export function createProductCard(elem, array, arrayLike = []) {
   elem.innerHTML = '';
   const fragment = document.createDocumentFragment();
@@ -55,7 +57,7 @@ export function createProductCard(elem, array, arrayLike = []) {
     linkProductCard.href = '#';
 
     priceProductCard.className = 'product-card__price';
-    priceProductCard.textContent = `$${Number(Number(item.price).toFixed(2))}`;
+    priceProductCard.textContent = formatPrice(Number(item.price));
 
     btnShopProductCard.type = 'button';
     btnShopProductCard.className = 'product-card__btn-shop';

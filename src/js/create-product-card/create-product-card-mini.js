@@ -1,5 +1,7 @@
 'use strict';
 
+import { formatPrice } from '../format-price'; // Format Price
+
 export function createProductCardMini(elem, arrayProductAddCart) {
   elem.innerHTML = '';
 
@@ -28,12 +30,12 @@ export function createProductCardMini(elem, arrayProductAddCart) {
     innerProductCardMini.className = 'product-card-mini__info';
     counter.className = 'counter';
     priceProductCardMini.className = 'product-card-mini__price';
-    priceProductCardMini.textContent = `$${Number((item.price * (item.quantity || 1)).toFixed(2))}`;
+    priceProductCardMini.textContent = formatPrice(item.price * (item.quantity || 1));
 
     btnDeleteProductCardMini.type = 'button';
     btnDeleteProductCardMini.className = 'product-card-mini__btn btn-delete';
     btnDeleteProductCardMini.dataset.id = item.id;
-    btnDeleteProductCardMini.ariaLabel = `Remove ${item.id} from cart`;
+    btnDeleteProductCardMini.ariaLabel = `Remove ${item.title} from cart`;
 
     linkProductCardMini.className = 'product-card-mini__link';
     linkProductCardMini.href = item.url || '#';
@@ -51,7 +53,7 @@ export function createProductCardMini(elem, arrayProductAddCart) {
     inputCounter.inputMode = 'numeric';
     inputCounter.pattern = '[0-9]*';
     inputCounter.name = 'count';
-    inputCounter.value = item.quantity;
+    inputCounter.value = item.quantity || 1;
     inputCounter.dataset.id = item.id;
     inputCounter.ariaLabel = 'Enter the quantity of the product';
     inputCounter.autocomplete = 'off';

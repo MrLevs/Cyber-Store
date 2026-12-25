@@ -1,6 +1,7 @@
 'use strict';
 
 import { getCartItems } from './get-cart-items'; // Get Cart Items
+import { formatPrice } from '../../../format-price'; // Format Price
 import { createProductCardMini } from '../../../create-product-card/create-product-card-mini'; // Create Product Card Mini
 
 export function renderCartDropdown(cartItems = null) {
@@ -16,7 +17,7 @@ export function renderCartDropdown(cartItems = null) {
     (acc, item) => {
       const quantity = item.quantity || 1;
       acc.totalQuantity += quantity;
-      acc.totalPrice += item.price * quantity;
+      acc.totalPrice += Number(item.price) * quantity;
 
       return acc;
     },
@@ -24,7 +25,7 @@ export function renderCartDropdown(cartItems = null) {
   );
 
   containerQuantity.textContent = totalQuantity;
-  containerPrice.textContent = `$${Number(totalPrice.toFixed(2))}`;
+  containerPrice.textContent = formatPrice(totalPrice);
 
   createProductCardMini(containerProductCard, items);
 }
